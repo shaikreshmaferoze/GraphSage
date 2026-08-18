@@ -1,0 +1,17 @@
+data:
+  label_col: is_fraud
+  transaction_id_col: transaction_id
+  timestamp_col: timestamp
+  identifier_cols:
+    - card_id
+    - device_id
+  max_neighbors_per_identifier: 8
+
+training:
+  epochs: 80
+  hidden_channels: 64
+  num_layers: 2
+  dropout: 0.35
+  learning_rate: 0.005
+  weight_decay: 0.0005
+  seed: 42

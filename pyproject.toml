@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-fraud-detection"
+version = "0.1.0"
+description = "GraphSAGE node classification pipeline for transaction fraud detection with PyTorch Geometric."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shaik" }]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "torch>=2.2",
+    "torch-geometric>=2.5",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+fraud-graph-train = "graph_fraud_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
